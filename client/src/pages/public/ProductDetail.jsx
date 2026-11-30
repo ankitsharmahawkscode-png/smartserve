@@ -45,18 +45,14 @@ export default function ProductDetail() {
     path: `/shop/${id}`,
   });
   const handleBuyClick = () => {
-    // 1. Check if user is logged in
     if (!user) {
-      // Save the redirect path so they come back here after login
+      // Send to login, and tell login to redirect back to this product after success
       navigate(`/login?redirect=/shop/${id}`);
       return;
     }
-    
-    // 2. If logged in, proceed to checkout
-    // (You can build this checkout page later)
+    // Go to checkout with the product ID
     navigate(`/checkout?product=${product._id}`);
   };
-
   if (loading) return <div className="min-h-screen flex justify-center items-center text-lg font-bold">Loading product...</div>;
   if (error || !product) return (
     <div className="min-h-screen flex flex-col justify-center items-center">

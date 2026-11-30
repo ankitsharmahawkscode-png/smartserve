@@ -71,6 +71,8 @@ import GiftCards from './pages/public/GiftCards';
 import Shop from './pages/public/Shop';
 import AdminProducts from './pages/admin/AdminProducts.jsx';
 import ProductDetail from './pages/public/ProductDetail.jsx';
+import Checkout from './pages/public/Checkout.jsx';
+
 const dash = (role, pages, home = <DashboardHome />) => (
   <Route element={<ProtectedRoute role={role} />}>
     <Route path={`/${role}`} element={<DashboardLayout role={role} />}>
@@ -128,7 +130,9 @@ export default function App() {
 <Route path="/shop" element={<Shop />} />
 <Route path="/shop/:id" element={<ProductDetail />} /> {/* 👈 Add this */}
 
-        
+        <Route element={<ProtectedRoute role="customer" />}>
+  <Route path="/checkout" element={<Checkout />} />
+</Route>
       </Route>
 
       {dash('customer', [
