@@ -178,58 +178,49 @@ export default function Shop() {
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
                   {filteredProducts.map((product, i) => (
-                    <motion.div
-                      key={product._id}
-                      initial={{ opacity: 0, y: 15 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.3, delay: i * 0.05 }}
-                      className="bg-white rounded-2xl border border-line overflow-hidden hover:shadow-lg transition-shadow flex flex-col"
-                    >
-                      <div className="relative aspect-square bg-gray-50 p-4">
-                        <img
-                          src={product.image}
-                          alt={product.name}
-                          className="w-full h-full object-contain mix-blend-multiply"
-                        />
-                        <span className="absolute top-3 left-3 bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-md">
-                          {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
-                        </span>
-                      </div>
+                 <motion.div
+  key={product._id}
+  initial={{ opacity: 0, y: 15 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.3, delay: i * 0.05 }}
+  className="bg-white rounded-2xl border border-line overflow-hidden hover:shadow-lg transition-shadow flex flex-col"
+>
+  {/* Make the image a link */}
+  <Link to={`/shop/${product._id}`} className="relative aspect-square bg-gray-50 p-4 block">
+    <img
+      src={product.image}
+      alt={product.name}
+      className="w-full h-full object-contain mix-blend-multiply transition-transform hover:scale-105"
+    />
+    <span className="absolute top-3 left-3 bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-md">
+      {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+    </span>
+  </Link>
 
-                      <div className="p-5 flex flex-col flex-1">
-                        <p className="text-xs font-semibold text-brand mb-1">{product.category}</p>
-                        <h3 className="font-bold text-gray-900 leading-snug mb-2 line-clamp-2">
-                          {product.name}
-                        </h3>
-                        
-                        <div className="flex items-center gap-1 mb-3">
-                          <FaStar className="text-[#d97706] text-sm" />
-                          <span className="text-sm font-bold">{product.rating}</span>
-                          <span className="text-xs text-ink-muted">({product.numReviews || 0})</span>
-                        </div>
-
-                        <ul className="text-xs text-ink-muted space-y-1 mb-4 flex-1">
-                          {product.features?.slice(0, 3).map((f, idx) => (
-                            <li key={idx} className="flex items-center gap-1.5">
-                              <span className="h-1 w-1 bg-gray-400 rounded-full"></span> {f}
-                            </li>
-                          ))}
-                        </ul>
-
-                        <div className="flex items-end justify-between mt-auto pt-4 border-t border-line">
-                          <div>
-                            <p className="text-lg font-extrabold text-gray-900">₹{product.price.toLocaleString('en-IN')}</p>
-                            <p className="text-xs text-ink-muted line-through">₹{product.originalPrice.toLocaleString('en-IN')}</p>
-                          </div>
-                          <button 
-                            onClick={() => handleBuyClick(product._id)}
-                            className="flex items-center gap-2 bg-brand-dark text-white rounded-xl px-4 py-2 text-sm font-bold hover:bg-black transition-colors"
-                          >
-                            <FaShoppingCart /> Buy
-                          </button>
-                        </div>
-                      </div>
-                    </motion.div>
+  <div className="p-5 flex flex-col flex-1">
+    <p className="text-xs font-semibold text-brand mb-1">{product.category}</p>
+    {/* Make the title a link */}
+    <Link to={`/shop/${product._id}`}>
+      <h3 className="font-bold text-gray-900 leading-snug mb-2 line-clamp-2 hover:text-brand">
+        {product.name}
+      </h3>
+    </Link>
+    
+    {/* ... rest of the card details ... */}
+    
+    <div className="flex items-end justify-between mt-auto pt-4 border-t border-line">
+      <div>
+        <p className="text-lg font-extrabold text-gray-900">₹{product.price.toLocaleString('en-IN')}</p>
+      </div>
+      <Link 
+        to={`/shop/${product._id}`}
+        className="flex items-center gap-2 bg-brand-dark text-white rounded-xl px-4 py-2 text-sm font-bold hover:bg-black transition-colors"
+      >
+        <FaShoppingCart /> View
+      </Link>
+    </div>
+  </div>
+</motion.div>
                   ))}
                 </div>
               )

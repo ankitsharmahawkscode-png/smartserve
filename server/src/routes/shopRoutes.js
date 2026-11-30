@@ -8,7 +8,7 @@ const Product = require('../models/Product');
 
 // --- PUBLIC ROUTES ---
 router.get('/products', getProducts);
-router.get('/products/:id', getProductById);
+router.get('/products/:id', getProductById); // 👈 This must be here
 
 // --- CUSTOMER ROUTES ---
 router.post('/orders', protect, authorize('customer'), createOrder);
