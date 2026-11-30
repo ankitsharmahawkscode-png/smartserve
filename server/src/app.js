@@ -13,7 +13,11 @@ const app = express();
 // Behind Render/Vercel proxies, so rate limits see the real client IP
 app.set('trust proxy', trustProxyHops);
 app.disable('x-powered-by');
-app.use(helmet());
+app.use(helmet({
+  crossOriginResourcePolicy: { policy: "cross-origin" },
+  crossOriginEmbedderPolicy: false
+}));
+
 
 // CORS setup
 app.use(cors({ 

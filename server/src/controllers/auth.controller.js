@@ -19,10 +19,11 @@ const cookieOptions = {
   path: '/'
 };
 
+// 👇 FIX: Make sure clearing uses the EXACT same settings 👇
 const clearCookieOptions = {
   httpOnly: true,
-  secure: isProd,
-  sameSite: cookieSameSite,
+  secure: true,
+  sameSite: 'none',
   path: '/'
 };
 

@@ -44,15 +44,17 @@ export default function ProductDetail() {
     description: product ? product.description?.slice(0, 155) : '',
     path: `/shop/${id}`,
   });
-
   const handleBuyClick = () => {
+    // 1. Check if user is logged in
     if (!user) {
+      // Save the redirect path so they come back here after login
       navigate(`/login?redirect=/shop/${id}`);
       return;
     }
-    // Navigate to checkout with product ID
-    alert(`Proceeding to checkout for: ${product.name}`);
-    // navigate(`/checkout?product=${product._id}`);
+    
+    // 2. If logged in, proceed to checkout
+    // (You can build this checkout page later)
+    navigate(`/checkout?product=${product._id}`);
   };
 
   if (loading) return <div className="min-h-screen flex justify-center items-center text-lg font-bold">Loading product...</div>;
