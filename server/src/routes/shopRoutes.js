@@ -11,7 +11,7 @@ router.get('/products', getProducts);
 router.get('/products/:id', getProductById); // 👈 This must be here
 
 // --- CUSTOMER ROUTES ---
-router.post('/orders', protect, authorize('customer'), createOrder);
+router.post('/orders', protect, authorize('customer', 'admin'), createOrder);
 router.get('/orders/myorders', protect, getMyOrders);
 
 // --- ADMIN ROUTES ---
