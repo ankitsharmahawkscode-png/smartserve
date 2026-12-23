@@ -24,6 +24,7 @@ router.get('/stats', require('../controllers/admin.stats.controller').stats);
 // Server-side lock: each section needs its matching permission
 ['bookings', 'services', 'categories', 'blogs', 'technicians', 'customers',
  'payments', 'reviews', 'messages', 'audit', 'settings', 'coupons', 'applications',
+ 'orders', // ⬅️ add
 ].forEach((p) => router.use(`/${p}`, requirePermission(p)));
 
 router.get('/audit', checkPermission('audit'), require('../controllers/admin.audit.controller').list);
@@ -48,7 +49,9 @@ router.get('/bookings/:id', checkPermission('bookings'), ops.getBooking);
 router.patch('/bookings/:id/approve', checkPermission('bookings'), ops.approve);
 router.patch('/bookings/:id/assign', checkPermission('bookings'), validate(S.assignSchema), ops.assign);
 router.patch('/bookings/:id/cancel', checkPermission('bookings'), validate(S.adminCancelSchema), ops.cancel);
-
+// Shop orders
+router.get('/orders', checkPermission('bookings'), ops.listOrders);
+router.patch('/orders/:id/status', checkPermission('bookings'), validate(S.orderStatusSchema), ops.updateOrderStatus);
 router.route('/technicians')
   .get(checkPermission('technicians'), ops.listTechnicians)
   .post(checkPermission('technicians'), validate(S.technicianSchema), ops.createTechnician);

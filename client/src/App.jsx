@@ -72,7 +72,7 @@ import Shop from './pages/public/Shop';
 import AdminProducts from './pages/admin/AdminProducts.jsx';
 import ProductDetail from './pages/public/ProductDetail.jsx';
 import Checkout from './pages/public/Checkout.jsx';
-
+import AdminOrders from './pages/admin/AdminOrders.jsx';
 const dash = (role, pages, home = <DashboardHome />) => (
   <Route element={<ProtectedRoute role={role} />}>
     <Route path={`/${role}`} element={<DashboardLayout role={role} />}>
@@ -167,6 +167,7 @@ export default function App() {
         ['coupons', <AdminCoupons />],
         ['applications', <AdminApplications />],
         ['products', <AdminProducts />], 
+        ['orders', <AdminOrders />], 
         ['profile', <AdminProfile />],
         ['staff', <AdminStaff />],
       ], <AdminOverview />)}

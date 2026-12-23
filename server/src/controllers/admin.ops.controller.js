@@ -9,7 +9,7 @@ const { escapeRegex } = require('../utils/text');
 const { SLOT_HOLDING } = require('../utils/bookingStatus');
 const { getSettings, updateSettings } = require('../services/settings.service');
 const svc = require('../services/booking.service');
-
+const Order = require('../models/Order');
 const view = [
   { path: 'customer', select: 'name email phone' },
   { path: 'technician', select: 'name phone' },
@@ -36,7 +36,57 @@ exports.listBookings = asyncHandler(async (req, res) => {
   ]);
   ok(res, pageOf(items, total, p));
 });
+// ----- shop orders -----
+const orderView = [
+  { path: 'user', select: 'name email phone' },
+];
 
+exports.listOrders = asyncHandler(async (req, res) => {
+  const { status, paymentStatus, q } = req.query;
+  const filter = {};
+
+  if (status && status !== 'All') filter.orderStatus = String(status);
+  if (paymentStatus && paymentStatus !== 'All') filter.paymentStatus = String(paymentStatus);
+
+  if (q) {
+    const re = new RegExp(escapeRegex(String(q)), 'i');
+    filter.$or = [
+      { 'shippingAddress.name': re },
+      { 'shippingAddress.phone': re },
+      { 'shippingAddress.city': re },
+    ];
+  }
+
+  const p = paging(req.query, 20);
+  const [items, total] = await Promise.all([
+    Order.find(filter).sort('-createdAt').skip(p.skip).limit(p.limit).populate(orderView),
+    Order.countDocuments(filter),
+  ]);
+  ok(res, pageOf(items, total, p));
+});
+
+exports.getOrder = asyncHandler(async (req, res) => {
+  const order = await Order.findById(req.params.id).populate(orderView);
+  if (!order) throw new ApiError(404, 'Order not found');
+  ok(res, { order });
+});
+
+exports.updateOrderStatus = asyncHandler(async (req, res) => {
+  const { orderStatus } = req.body;
+  const allowed = ['Processing', 'Shipped', 'Delivered', 'Cancelled'];
+  if (!allowed.includes(orderStatus)) {
+    throw new ApiError(400, 'Invalid order status');
+  }
+
+  const order = await Order.findByIdAndUpdate(
+    req.params.id,
+    { $set: { orderStatus } },
+    { new: true, runValidators: true }
+  ).populate(orderView);
+
+  if (!order) throw new ApiError(404, 'Order not found');
+  ok(res, { order }, 'Order status updated');
+});
 exports.getBooking = asyncHandler(async (req, res) => {
   const booking = await Booking.findById(req.params.id).populate(view);
   if (!booking) throw new ApiError(404, 'Booking not found');

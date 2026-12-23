@@ -295,3 +295,7 @@ exports.mediaUploadSchema = z.object({
   type: z.enum(['image/jpeg', 'image/png', 'image/svg+xml']),
   data: z.string().min(100).max(950000).regex(/^[A-Za-z0-9+/=]+$/, 'Invalid image data'),
 });
+// ✅ Sahi Zod schema — baaki schemas ke saath add karein
+exports.orderStatusSchema = z.object({
+  orderStatus: z.enum(['Processing', 'Shipped', 'Delivered', 'Cancelled']),
+});
