@@ -141,7 +141,9 @@ export default function App() {
         ['bookings/:id', <BookingDetail />],
         ['payments', <Payments />],
         ['reviews', <Reviews />],
-        ['profile', <Profile />],['booked', <BookingConfirmed />],
+        ['booked', <BookingConfirmed />],
+         ['orders', <MyOrders />],
+           ['profile', <Profile />],
       ])}
 
       {dash('technician', [

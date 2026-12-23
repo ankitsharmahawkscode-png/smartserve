@@ -30,7 +30,14 @@ const ADMIN_MENUS = [
   { label: 'Applications', path: 'applications', permission: 'applications' },
 ];
 
-const CUSTOMER_MENUS = [['Overview', ''], ['My bookings', 'bookings'], ['Payments', 'payments'], ['Reviews', 'reviews'], ['Profile', 'profile']];
+const CUSTOMER_MENUS = [
+  ['Overview', ''],
+  ['My bookings', 'bookings'],
+  ['My orders', 'orders'], // ⬅️ ADD THIS
+  ['Payments', 'payments'],
+  ['Reviews', 'reviews'],
+  ['Profile', 'profile'],
+];
 const TECH_MENUS = [['Overview', ''], ['Assigned jobs', 'jobs'], ['History', 'history'], ['Earnings', 'earnings'], ['Profile', 'profile']];
 
 export default function DashboardLayout({ role }) {
