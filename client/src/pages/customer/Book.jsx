@@ -9,7 +9,12 @@ import AddressFields, { EMPTY_ADDRESS, cleanAddress, validateAddress } from '../
 import { ErrorState, Spinner } from '../../components/States.jsx';
 import { addDaysYMD, inr, prettyDate, prettySlot, todayYMD } from '../../utils/format.js';
 import { readHint, clearHint } from '../../utils/bookingHint.js';
-
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import {
+  faCheck, faCloudSun, faSun, faMoon, faCircleCheck, faShieldHalved, faCreditCard,
+  faScrewdriverWrench, faXmark, faMoneyBillWave, faCalendarDays, faLocationDot,
+  faUsers, faTag, faGift,
+} from '@fortawesome/free-solid-svg-icons';
 const MAX_SERVICES = 5;
 
 const unwrap = (res) => res?.data?.data ?? res?.data ?? {};
@@ -36,7 +41,7 @@ const dayParts = (ymd) => {
   };
 };
 
-const PERIODS = [['Morning', '🌅'], ['Afternoon', '☀️'], ['Evening', '🌙']];
+const PERIODS =[['Morning', faCloudSun], ['Afternoon', faSun], ['Evening', faMoon]]
 const periodOf = (slot) => {
   const h = parseInt(String(slot).slice(0, 2), 10);
   return h < 12 ? 0 : h < 17 ? 1 : 2;
@@ -55,7 +60,7 @@ function Stepper({ steps }) {
                   s.done ? 'bg-green-600 text-white' : 'bg-brand-tint text-brand-dark'
                 }`}
               >
-                {s.done ? '✓' : i + 1}
+                {s.done ? <FontAwesomeIcon icon={faCheck} /> : i + 1}
               </span>
               <span className={`truncate ${s.done ? 'text-green-700' : 'text-gray-700'}`}>{s.label}</span>
             </span>
@@ -75,7 +80,7 @@ function Step({ id, n, title, hint, done, children }) {
             done ? 'bg-green-600 text-white' : 'bg-brand-tint text-brand-dark'
           }`}
         >
-          {done ? '✓' : n}
+          { done ? <FontAwesomeIcon icon={faCheck} /> : n}
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-lg font-extrabold sm:text-xl">{title}</h2>
@@ -399,9 +404,9 @@ export default function Book() {
             {multi ? `Book ${selected.length} services` : first.name}
           </h1>
           <ul className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-            <li className="rounded-full bg-white/15 px-3 py-1.5">✅ Approved technicians</li>
-            {free != null && <li className="rounded-full bg-white/15 px-3 py-1.5">🛡 Free cancellation until {free} hours before</li>}
-            <li className="rounded-full bg-white/15 px-3 py-1.5">💳 {payText}</li>
+            <li className="rounded-full bg-white/15 px-3 py-1.5"><FontAwesomeIcon icon={faCircleCheck} className="mr-1.5" /> Approved technicians</li>
+            {free != null && <li className="rounded-full bg-white/15 px-3 py-1.5"><FontAwesomeIcon icon={faShieldHalved} className="mr-1.5" /> Free cancellation until {free} hours before</li>}
+            <li className="rounded-full bg-white/15 px-3 py-1.5"><FontAwesomeIcon icon={faCreditCard} className="mr-1.5" />{payText}</li>
           </ul>
         </div>
       </div>
@@ -414,7 +419,7 @@ export default function Book() {
           <ul className="mt-1 space-y-1">
             {booked.map((b) => (
               <li key={b._id}>
-                ✓ {b.name} ({b.bookingNo}){' '}
+              <FontAwesomeIcon icon={faCheck} className="mr-1.5" />{b.name} ({b.bookingNo}){' '}
                 <Link to={`/customer/bookings/${b._id}`} className="font-semibold underline underline-offset-4">View</Link>
               </li>
             ))}
@@ -438,7 +443,7 @@ export default function Book() {
                   {s.image ? (
                     <img src={s.image} alt="" className="h-14 w-14 shrink-0 rounded-lg object-cover" />
                   ) : (
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-2xl" aria-hidden="true">🛠️</span>
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-2xl" aria-hidden="true"><FontAwesomeIcon icon={faScrewdriverWrench} /></span>
                   )}
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-bold">{s.name}</p>
@@ -459,7 +464,7 @@ export default function Book() {
                       aria-label={`Remove ${s.name}`}
                       className="shrink-0 rounded-full px-2.5 py-1.5 text-sm font-semibold text-red-600 hover:bg-red-50"
                     >
-                      ✕
+                      <FontAwesomeIcon icon={faXmark} />
                     </button>
                   )}
                 </li>
@@ -623,7 +628,7 @@ export default function Book() {
                   return (
                     <div key={label} className="mb-4 last:mb-0">
                       <p className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wide text-ink-muted">
-                        <span aria-hidden="true">{icon}</span> {label}
+                       <FontAwesomeIcon icon={icon} />{label}
                         <span className="font-normal normal-case">· {freeCount} free</span>
                       </p>
                       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -746,8 +751,8 @@ export default function Book() {
               <legend className="mb-2 text-sm font-semibold text-ink-muted">How would you like to pay?</legend>
               <div role="radiogroup" className="grid gap-2 sm:grid-cols-2">
                 {[
-                  ['cod', '💵', 'Cash on service', 'Pay the technician after the job.', cod],
-                  ['online', '💳', 'Pay online', 'Pay securely online with Razorpay.', online],
+                  ['cod', faMoneyBillWave, 'Cash on service', 'Pay the technician after the job.', cod],
+                  ['online', faCreditCard, 'Pay online', 'Pay securely online with Razorpay.', online],
                 ].map(([val, icon, title, text, enabled]) => {
                   const on = payment === val;
                   return (
@@ -770,7 +775,7 @@ export default function Book() {
                         disabled={!enabled}
                         onChange={() => setPayment(val)}
                       />
-                      <span className="text-2xl" aria-hidden="true">{icon}</span>
+                      <span className="text-2xl" aria-hidden="true"><FontAwesomeIcon icon={icon} /></span>
                       <span className="min-w-0">
                         <span className="block font-bold">{title}</span>
                         <span className="block text-sm text-ink-muted">{enabled ? text : 'Not available right now'}</span>
@@ -805,10 +810,10 @@ export default function Book() {
 
               {(dateOk || slot || chosenAddress || (addressId === 'new' && addr.city)) && (
                 <ul className="mt-4 space-y-1.5 rounded-xl bg-gray-50 p-3 text-xs text-gray-700">
-                  {dateOk && <li>📅 {prettyDate(date)}{slot ? `, ${prettySlot(slot)}` : ''}</li>}
-                  {chosenAddress && <li className="break-words">📍 {[chosenAddress.line1, chosenAddress.city].filter(Boolean).join(', ')}</li>}
-                  {addressId === 'new' && addr.city && <li className="break-words">📍 {[addr.line1, addr.city].filter(Boolean).join(', ')}</li>}
-                  {multi && <li>👥 {selected.length} technicians, one visit time</li>}
+                  {dateOk && <li><FontAwesomeIcon icon={faCalendarDays} className="mr-1.5" /> {prettyDate(date)}{slot ? `, ${prettySlot(slot)}` : ''}</li>}
+                  {chosenAddress && <li className="break-words"><FontAwesomeIcon icon={faLocationDot} className="mr-1.5" /> {[chosenAddress.line1, chosenAddress.city].filter(Boolean).join(', ')}</li>}
+                  {addressId === 'new' && addr.city && <li className="break-words"><FontAwesomeIcon icon={faLocationDot} className="mr-1.5" /> {[addr.line1, addr.city].filter(Boolean).join(', ')}</li>}
+                  {multi && <li><FontAwesomeIcon icon={faUsers} className="mr-1.5" /> {selected.length} technicians, one visit time</li>}
                 </ul>
               )}
 
@@ -816,7 +821,7 @@ export default function Book() {
               <div className="mt-4 border-t border-line pt-4">
                 {couponApplied ? (
                   <div className="flex items-center justify-between gap-3 rounded-lg bg-green-50 px-3 py-2 text-sm">
-                    <span className="min-w-0 font-semibold text-green-800">🏷 {couponCode} applied</span>
+                    <span className="min-w-0 font-semibold text-green-800"><FontAwesomeIcon icon={faTag} className="mr-1.5" /> {couponCode} applied</span>
                     <button type="button" onClick={removeCoupon} className="shrink-0 font-semibold text-green-800 underline underline-offset-4">
                       Remove
                     </button>
@@ -829,7 +834,7 @@ export default function Book() {
                       aria-expanded={couponOpen}
                       className="text-sm font-bold text-brand underline underline-offset-4 hover:text-brand-dark"
                     >
-                      🏷 Have a coupon code?
+                      <FontAwesomeIcon icon={faTag} className="mr-1.5" /> Have a coupon code?
                     </button>
                     {couponOpen && (
                       <div className="mt-3">
@@ -886,7 +891,7 @@ export default function Book() {
                 </div>
                 {discount > 0 && (
                   <p className="mt-2 inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-800">
-                    🎉 You save {inr(discount)}
+                    <FontAwesomeIcon icon={faGift} className="mr-1.5" /> You save {inr(discount)}
                   </p>
                 )}
               </div>
@@ -903,7 +908,7 @@ export default function Book() {
                 <div className="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3" aria-live="polite">
                   <p className="text-xs font-bold text-amber-900">Still to do</p>
                   <ul className="mt-1 space-y-0.5 text-xs text-amber-900">
-                    {todo.map((t) => <li key={t}>○ {t}</li>)}
+                    {todo.map((t) => <li key={t}>• {t}</li>)}
                   </ul>
                 </div>
               )}
