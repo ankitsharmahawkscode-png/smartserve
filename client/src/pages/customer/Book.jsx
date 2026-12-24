@@ -362,7 +362,7 @@ export default function Book() {
     if (done.length === 0) {
       setServerError(failure.message);
       if (failure.status === 409) { setSlot(''); setSlotReload((n) => n + 1); }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+   goTo('step-services');
       return;
     }
 
@@ -384,13 +384,13 @@ export default function Book() {
       `${done.length === 1 ? 'One service was' : `${done.length} services were`} booked. ` +
       `${failure.name} could not be booked: ${failure.message} Choose another time for the rest and confirm again.`
     );
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+   goTo('step-services');
   };
 
   const first = selected[0] || primary;
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
+    <div className="relative mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 sm:py-10 lg:px-8">
       {/* Header */}
       <div className="mb-6 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-dark to-brand text-white shadow-sm">
         <div className="px-5 py-6 sm:px-8 sm:py-8">
