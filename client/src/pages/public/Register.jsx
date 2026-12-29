@@ -8,6 +8,7 @@ import { registerSchema } from '../../utils/validation.js';
 import { Button, Card } from '../../components/ui.jsx';
 import Input, { Alert } from '../../components/Input.jsx';
 import useSeo from '../../hooks/useSeo.js';
+import '../../styles/authTheme.css';
 export default function Register() {
   const { user, loading, register: signUp } = useAuth();
   const navigate = useNavigate();
@@ -45,7 +46,7 @@ useSeo({ title: 'Create an account', noindex: true });
   };
 
   return (
-    <main className="min-h-[75vh] bg-gray-50/70 px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
+    <main className="min-h-[75vh] auth-theme px-4 sm:px-6 py-8 sm:py-12 lg:py-16">
       <div className="w-full max-w-lg mx-auto">
         {/* Page Header */}
         <div className="text-center mb-7 sm:mb-8">

@@ -10,7 +10,7 @@ import { loginSchema } from '../../utils/validation.js';
 import { Button, Card } from '../../components/ui.jsx';
 import Input, { Alert } from '../../components/Input.jsx';
 import { Spinner } from '../../components/States.jsx';
-
+import '../../styles/authTheme.css';
 // Where to go after login: the page the user wanted, but only inside their own dashboard
 const safeTarget = (from, role) => {
   const base = `/${role}`;
@@ -69,7 +69,7 @@ export default function Login() {
   const checkCaps = (e) => setCapsOn(!!e.getModifierState?.('CapsLock'));
 
   return (
-    <main className="min-h-[75vh] bg-gray-50/70 px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
+    <main className="min-h-[75vh] auth-theme px-4 py-8 sm:px-6 sm:py-12 lg:py-16">
       <div className="mx-auto w-full max-w-lg">
         {/* Header */}
         <div className="mb-7 text-center sm:mb-8">

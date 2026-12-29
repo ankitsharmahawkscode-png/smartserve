@@ -1,0 +1,65 @@
+/* Deep pine page, white card, marigold action */
+.auth-theme {
+  --pine: #0f3d36;
+  --pine-deep: #092823;
+  --marigold: #f2b33d;
+  --mist: #c5dbd5;
+  --teal: #0f6b5c;
+  background: linear-gradient(160deg, var(--pine), var(--pine-deep));
+  color: #fff;
+}
+
+/* Text on the dark background */
+.auth-theme h1 { color: #fff; }
+.auth-theme .text-ink-muted { color: var(--mist); }
+.auth-theme .text-accent-text,
+.auth-theme .text-brand,
+.auth-theme a:hover { color: var(--marigold); }
+.auth-theme .text-brand-dark { color: var(--marigold); }
+.auth-theme .bg-brand-tint { background-color: rgb(255 255 255 / 0.1); }
+
+/* The white card around the form */
+.auth-theme :has(> form) {
+  background: #fff;
+  color: #17302b;
+  border: 0;
+  border-top: 5px solid var(--marigold);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgb(0 0 0 / 0.35);
+}
+
+/* Inside the card, switch back to dark text */
+.auth-theme form label,
+.auth-theme form .text-ink-muted { color: #3d524d; }
+.auth-theme form .text-brand,
+.auth-theme form .text-brand-dark,
+.auth-theme form a:hover { color: var(--teal); }
+.auth-theme form .bg-brand-tint { background-color: #e6f2ef; }
+
+.auth-theme form input {
+  background: #f6f9f8;
+  color: #17302b;
+  border-radius: 10px;
+}
+.auth-theme form input:focus {
+  background: #fff;
+  outline: 2px solid var(--teal);
+  outline-offset: 1px;
+}
+
+.auth-theme form button[type='submit'] {
+  background: var(--marigold);
+  color: #2b1d00;
+  border-color: var(--marigold);
+  font-weight: 800;
+}
+.auth-theme form button[type='submit']:hover { background: #ffc552; }
+.auth-theme form button[type='submit']:disabled { opacity: 0.6; }
+
+.auth-theme a:focus-visible,
+.auth-theme button:focus-visible {
+  outline: 2px solid var(--marigold);
+  outline-offset: 2px;
+}
+.auth-theme form a:focus-visible,
+.auth-theme form button:focus-visible { outline-color: var(--teal); }
