@@ -4,7 +4,7 @@ import { company } from '../../content.js';
 // ===== BUSINESS DETAILS: edit these =====
 const NAME = company?.name || 'Technical Workers';
 const EMAIL = company?.email || 'support@yourdomain.com';
-const PHONE = company?.phone || '+91 00000 00000';
+const PHONE = company?.phone || '+91 8769882582';
 const ADDRESS = company?.address || 'Your registered business address';
 const CITY = 'your city';                 // used for the courts clause in the Terms
 const FREE_CANCEL_HOURS = 4;              // same as Settings > "free cancellation hours before"
