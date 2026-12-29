@@ -11,6 +11,7 @@ import { Button, Card } from '../../components/ui.jsx';
 import Input, { Alert } from '../../components/Input.jsx';
 import { Spinner } from '../../components/States.jsx';
 import '../../styles/authTheme.css';
+import '../../styles/authMotion.css';
 // Where to go after login: the page the user wanted, but only inside their own dashboard
 const safeTarget = (from, role) => {
   const base = `/${role}`;

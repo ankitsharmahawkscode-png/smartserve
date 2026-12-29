@@ -9,6 +9,8 @@ import { Button, Card } from '../../components/ui.jsx';
 import Input, { Alert } from '../../components/Input.jsx';
 import useSeo from '../../hooks/useSeo.js';
 import '../../styles/authTheme.css';
+import '../../styles/authMotion.css';
+import PasswordStrength from '../../components/PasswordStrength.jsx';
 export default function Register() {
   const { user, loading, register: signUp } = useAuth();
   const navigate = useNavigate();
@@ -17,13 +19,14 @@ useSeo({ title: 'Create an account', noindex: true });
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm({
-    resolver: zodResolver(registerSchema),
-  });
+ const {
+  register,
+  control,
+  handleSubmit,
+  formState: { errors, isSubmitting },
+} = useForm({
+  resolver: zodResolver(registerSchema),
+});
 
   if (!loading && user) {
     return <Navigate to={`/${user.role}`} replace />;
@@ -151,7 +154,7 @@ useSeo({ title: 'Create an account', noindex: true });
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
-
+<PasswordStrength control={control} />
             {/* Confirm Password */}
             <div className="relative">
               <Input
