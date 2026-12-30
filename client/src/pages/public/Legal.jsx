@@ -3,7 +3,7 @@ import { company } from '../../content.js';
 
 // ===== BUSINESS DETAILS: edit these =====
 const NAME = company?.name || 'Technical Workers';
-const EMAIL = company?.email || 'support@yourdomain.com';
+const EMAIL = company?.email || 'support@technicaL.com';
 const PHONE = company?.phone || '+91 8769882582';
 const ADDRESS = company?.address || 'Your registered business address';
 const CITY = 'your city';                 // used for the courts clause in the Terms
