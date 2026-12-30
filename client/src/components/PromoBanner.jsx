@@ -1,18 +1,26 @@
-import { Link } from 'react-router-dom';
-
 export default function PromoBanner() {
   return (
-    <section
-      aria-label="Promotion"
-      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-8"
+    <aside
+      aria-label="Sponsored"
+      className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6"
     >
-      <Link to="/services">
-        <img
-          src="/ad.jpg"
-          alt="Describe your offer here"
-          className="w-full rounded-2xl"
-        />
-      </Link>
-    </section>
+      <a
+        href="https://example.com" // put the EasyShiksha link here
+        target="_blank"
+        rel="sponsored noopener noreferrer"
+        className="flex flex-col sm:flex-row items-center justify-between gap-3 rounded-xl border border-line-strong bg-white px-5 py-4 text-center sm:text-left hover:border-brand transition-colors"
+      >
+        <div>
+          <p className="text-xs uppercase tracking-wider text-ink-muted">Sponsored</p>
+          <p className="font-extrabold">EasyShiksha digital internship programs</p>
+          <p className="text-sm text-ink-muted">
+            Build industry skills with online internships.
+          </p>
+        </div>
+        <span className="shrink-0 rounded-full bg-brand text-white text-sm font-semibold px-5 py-2">
+          Learn more
+        </span>
+      </a>
+    </aside>
   );
 }
