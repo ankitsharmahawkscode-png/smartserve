@@ -6,7 +6,7 @@ const admin = [protect, authorize('admin')];
 const wrap = (fn) => (req, res, next) => fn(req, res).catch(next);
 
 router.get('/', wrap(async (req, res) =>
-  res.json({ items: await Banner.find({ active: true }).sort('-createdAt').limit(1) })));
+  res.json({ items: await Banner.find({ active: true }).sort('-createdAt').limit(20) })));
 
 router.get('/all', admin, wrap(async (req, res) =>
   res.json({ items: await Banner.find().sort('-createdAt') })));
