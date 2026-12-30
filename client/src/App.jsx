@@ -74,6 +74,7 @@ import ProductDetail from './pages/public/ProductDetail.jsx';
 import Checkout from './pages/public/Checkout.jsx';
 import AdminOrders from './pages/admin/AdminOrders.jsx';
 import MyOrders from './pages/customer/MyOrders.jsx'; // ⬅️ ADD THIS LINE
+import AdminBanners from './pages/admin/AdminBanners.jsx';
 const dash = (role, pages, home = <DashboardHome />) => (
   <Route element={<ProtectedRoute role={role} />}>
     <Route path={`/${role}`} element={<DashboardLayout role={role} />}>
@@ -173,6 +174,7 @@ export default function App() {
         ['orders', <AdminOrders />], 
         ['profile', <AdminProfile />],
         ['staff', <AdminStaff />],
+        ['banners', <AdminBanners />],
       ], <AdminOverview />)}
     </Routes>
     </>

@@ -56,5 +56,5 @@ router.use('/gift-cards', giftCardRoutes);
 
 console.log("13. Loading Shop");
 router.use('/shop', shopRoutes);
-
+router.use('/banners', require('./banner.routes'));
 module.exports = router;
