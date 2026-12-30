@@ -16,7 +16,7 @@ const ADMIN_MENUS = [
   
   { label: 'Shop Products', path: 'products', permission: 'services' },
   { label: 'Shop Orders', path: 'orders', permission: 'services' }, // ⬅️ ADD THIS LINE
-  
+  { label: 'Banners', path: 'banners', permission: 'services' },
   { label: 'Blog', path: 'blogs', permission: 'blogs' },
   { label: 'Technicians', path: 'technicians', permission: 'technicians' },
   { label: 'Customers', path: 'customers', permission: 'customers' },
