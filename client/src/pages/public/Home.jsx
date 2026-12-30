@@ -7,7 +7,7 @@ import LinkButton from '../../components/LinkButton.jsx';
 import { company } from '../../content.js';
 import { inr } from '../../utils/format.js';
 import useSeo from '../../hooks/useSeo.js';
-
+import PromoBanner from '../../components/PromoBanner.jsx';
 const STEPS = [
   ['1', 'Choose', 'Pick a service and a time slot that suits you.'],
   ['2', 'We confirm and assign', 'Our team confirms your booking and a technician accepts the job.'],
@@ -180,7 +180,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-
+             <PromoBanner />
         {/* POPULAR SERVICES */}
         <section
           className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 lg:py-16"
