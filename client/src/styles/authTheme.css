@@ -63,4 +63,3 @@
 }
 .auth-theme form a:focus-visible,
 .auth-theme form button:focus-visible { outline-color: var(--teal); }
-.auth-theme { outline: 6px solid red; }
