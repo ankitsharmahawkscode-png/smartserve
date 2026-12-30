@@ -10,7 +10,7 @@ const CITY = 'your city';                 // used for the courts clause in the T
 const FREE_CANCEL_HOURS = 4;              // same as Settings > "free cancellation hours before"
 const FEE_PERCENT = 20;                   // same as Settings > "cancellation fee percent"
 const REFUND_DAYS = '5 to 7 working days';
-const UPDATED = 'November 3, 2026';
+const UPDATED = 'December 30, 2026';
 // ========================================
 
 export function PrivacyPolicy() {
