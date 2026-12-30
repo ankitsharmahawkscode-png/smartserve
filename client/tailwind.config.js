@@ -10,11 +10,14 @@ export default {
       },
       colors: {
         // Technical Workers brand: navy, blue and orange taken from the logo
-        brand: {
-          DEFAULT: '#1D4ED8',
-          dark: '#0B1F3A',
-          tint: '#E8EEFC',
-        },
+       brand: {
+  DEFAULT: '#2563eb',
+  dark: '#1e40af',
+  tint: '#eff6ff',
+},
+accent: {
+   text: '#c2410c',
+},
         accent: {
           DEFAULT: '#FF6B2C',
           text: '#C2410C',
